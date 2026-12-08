@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Little-Dove</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <h1 class="wordmark">Little-Dove<span class="dot">.</span></h1>
+      <p class="tagline">personal server</p>
+    </header>
+
+    <hr class="rule">
+
+    <form method="post" action="/login" class="login" novalidate>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" value="{{ name }}"
+               autocomplete="username" autocapitalize="off" spellcheck="false" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+               autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" class="enter">Enter Dove</button>
+    </form>
+
+    <footer class="foot">
+      <p>No one else is expected.</p>
+    </footer>
+  </main>
+</body>
+</html>

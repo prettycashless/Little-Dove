@@ -1,0 +1,185 @@
+:root {
+  --paper: #f7f4ee;
+  --ink: #26241f;
+  --ink-soft: #3b3830;
+  --muted: #85806f;
+  --line: #ddd7c9;
+  --moss: #58603f;
+  --rust: #8a4231;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #e4dfd0;
+}
+
+.shell {
+  width: 100%;
+  max-width: 21rem;
+  margin: 0 auto;
+  padding: 18vh 1.5rem 3rem;
+}
+
+.masthead h1 {
+  margin: 0;
+}
+
+.wordmark {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.wordmark .dot {
+  color: var(--moss);
+}
+
+.tagline {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2rem 0 2.25rem;
+}
+
+.field {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 0.35rem 0 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.02rem;
+  transition: border-color 120ms ease;
+}
+
+input:focus {
+  outline: none;
+  border-bottom-color: var(--ink-soft);
+}
+
+.enter {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.84rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.enter:hover {
+  background: var(--ink-soft);
+}
+
+.enter:active {
+  transform: translateY(1px);
+}
+
+.error {
+  margin: 0 0 1.25rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--rust);
+  color: var(--rust);
+  font-size: 0.86rem;
+}
+
+.foot {
+  margin-top: 5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.foot p {
+  margin: 0;
+}
+
+/* the placeholder page */
+
+.placeholder {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+}
+
+.quiet {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.signout {
+  margin-top: 4rem;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  .shell {
+    padding-top: 12vh;
+  }
+}
