@@ -1,4 +1,4 @@
-use std::{net::SocketAddr, sync::Arc};
+use std::{net::SocketAddr, sync::Arc, time::Instant};
 
 use tower_http::trace::TraceLayer;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
@@ -6,15 +6,19 @@ use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 use crate::{
     auth::{credentials::Credentials, rate_limit::LoginLimiter, session::SessionStore},
     config::Config,
+    db::Db,
     state::AppState,
     templates::Templates,
 };
 
 mod auth;
+mod backup;
 mod config;
+mod db;
 mod middleware;
 mod routes;
 mod state;
+mod status;
 mod templates;
 
 #[tokio::main]
@@ -29,6 +33,7 @@ async fn main() -> anyhow::Result<()> {
 
     let config = Config::from_env();
     let credentials = Credentials::new(&config.master_name, &config.password)?;
+    let db = Db::open(&config.db_path)?;
 
     let state = Arc::new(AppState {
         sessions: SessionStore::new(config.session_ttl),
@@ -36,6 +41,8 @@ async fn main() -> anyhow::Result<()> {
         templates: Templates::new(),
         credentials,
         config: config.clone(),
+        db,
+        started: Instant::now(),
     });
 
     let addr: SocketAddr = config.bind.parse()?;

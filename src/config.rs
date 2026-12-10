@@ -1,4 +1,4 @@
-use std::{env, time::Duration};
+use std::{env, path::PathBuf, time::Duration};
 
 #[derive(Clone)]
 pub struct Config {
@@ -8,6 +8,7 @@ pub struct Config {
     pub static_dir: String,
     pub session_ttl: Duration,
     pub secure_cookies: bool,
+    pub db_path: PathBuf,
 }
 
 fn var(key: &str, default: &str) -> String {
@@ -31,6 +32,7 @@ impl Config {
                     * 3600,
             ),
             secure_cookies: var("LD_SECURE_COOKIES", "0") == "1",
+            db_path: PathBuf::from(var("LD_DB_PATH", "data/little-dove.db")),
         }
     }
 }

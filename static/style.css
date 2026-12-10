@@ -178,6 +178,162 @@ input:focus {
   color: var(--ink);
 }
 
+/* the dashboard */
+
+.shell.wide {
+  max-width: 58rem;
+}
+
+.masthead.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.greeting {
+  margin: 0 0 3rem;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--moss);
+}
+
+.greeting p {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.greeting footer {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.card {
+  padding: 1.4rem 1.5rem 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+}
+
+.card-title {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+}
+
+.card-note {
+  margin: 0.25rem 0 1.4rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.quote-list {
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.quote {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.quote:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.quote-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.quote-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.quote-meta form {
+  margin: 0;
+}
+
+.stack .field.tight {
+  margin-bottom: 1.1rem;
+}
+
+.enter.small {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.78rem;
+}
+
+.enter.inline {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.link.small {
+  font-size: 0.72rem;
+}
+
+.stats {
+  margin: 0 0 1.5rem;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.stat dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.stat dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.awake {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--moss);
+}
+
+code {
+  padding: 0.1rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 0.85em;
+}
+
+.quiet {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 @media (max-width: 480px) {
   .shell {
     padding-top: 12vh;

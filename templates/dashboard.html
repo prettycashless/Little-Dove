@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Little-Dove</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell wide">
+    <header class="masthead row">
+      <div>
+        <h1 class="wordmark">Little-Dove<span class="dot">.</span></h1>
+        <p class="tagline">personal server</p>
+      </div>
+      <form method="post" action="/logout">
+        <button type="submit" class="link">Sign out</button>
+      </form>
+    </header>
+
+    <hr class="rule">
+
+    {% if greeting %}
+    <blockquote class="greeting">
+      <p>{{ greeting }}</p>
+      {% if greeting_source %}<footer>&mdash; {{ greeting_source }}</footer>{% endif %}
+    </blockquote>
+    {% endif %}
+
+    <div class="grid">
+      <section class="card">
+        <h2 class="card-title">Quote shelf</h2>
+        <p class="card-note">Saved lines, one greets you each day.</p>
+
+        <ul class="quote-list">
+          {% for quote in quotes %}
+          <li class="quote">
+            <p class="quote-text">{{ quote.text }}</p>
+            <div class="quote-meta">
+              {% if quote.source %}<span>{{ quote.source }}</span>{% endif %}
+              <form method="post" action="/quotes/{{ quote.id }}/delete">
+                <button type="submit" class="link small" title="Remove this quote">remove</button>
+              </form>
+            </div>
+          </li>
+          {% else %}
+          <li class="quiet">The shelf is empty.</li>
+          {% endfor %}
+        </ul>
+
+        <form method="post" action="/quotes" class="stack">
+          <div class="field tight">
+            <label for="quote-text">Quote</label>
+            <input id="quote-text" name="text" type="text" required maxlength="500"
+                   placeholder="Something worth keeping">
+          </div>
+          <div class="field tight">
+            <label for="quote-source">From</label>
+            <input id="quote-source" name="source" type="text" maxlength="120"
+                   placeholder="who said it (optional)">
+          </div>
+          <button type="submit" class="enter small">Keep it</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Status corner</h2>
+        <p class="card-note">Is the dove awake?</p>
+
+        <dl class="stats">
+          <div class="stat"><dt>Uptime</dt><dd>{{ status.uptime }}</dd></div>
+          <div class="stat"><dt>Load</dt><dd>{{ status.load_1m }} / {{ status.load_5m }} / {{ status.load_15m }}</dd></div>
+          {% if status.memory %}
+          <div class="stat"><dt>Memory</dt><dd>{{ status.memory }}</dd></div>
+          {% endif %}
+          {% if status.disk %}
+          <div class="stat"><dt>Disk</dt><dd>{{ status.disk }}</dd></div>
+          {% endif %}
+          <div class="stat"><dt>This process</dt><dd>{{ status.server_age }}</dd></div>
+        </dl>
+
+        <p class="awake">The dove is awake.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Backup</h2>
+        <p class="card-note">Everything this site keeps, in one archive.</p>
+        <p class="quiet">The database with every quote and note, zipped as <code>dove-whisper.zip</code>.</p>
+        <a class="enter small inline" href="/backup">Download dove-whisper.zip</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -8,20 +8,27 @@ use tower_http::services::ServeDir;
 use crate::{
     middleware::require_auth,
     routes::{
+        backup::download_backup,
         home::home_page,
         login::{login_form, login_submit, logout},
+        quotes::{add_quote, delete_quote},
     },
     state::SharedState,
 };
 
+pub mod backup;
 pub mod home;
 pub mod login;
+pub mod quotes;
 
 pub fn router(state: SharedState) -> Router {
     let static_dir = state.config.static_dir.clone();
 
     let protected = Router::new()
         .route("/", get(home_page))
+        .route("/quotes", post(add_quote))
+        .route("/quotes/{id}/delete", post(delete_quote))
+        .route("/backup", get(download_backup))
         .route_layer(axum_middleware::from_fn_with_state(
             state.clone(),
             require_auth,
