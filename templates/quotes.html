@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Quote shelf - Little-Dove</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell wide">
+    <header class="masthead row">
+      <div>
+        <h1 class="wordmark"><a href="/" class="plain">Little-Dove<span class="dot">.</span></a></h1>
+        <p class="tagline">quote shelf</p>
+      </div>
+      <a href="/" class="link">Back home</a>
+    </header>
+
+    <hr class="rule">
+
+    <ul class="quote-list">
+      {% for quote in quotes %}
+      <li class="quote">
+        <p class="quote-text">{{ quote.text }}</p>
+        <div class="quote-meta">
+          {% if quote.source %}<span>{{ quote.source }}</span>{% else %}<span></span>{% endif %}
+          <form method="post" action="/quotes/{{ quote.id }}/delete">
+            <button type="submit" class="link small" title="Remove this quote">remove</button>
+          </form>
+        </div>
+      </li>
+      {% else %}
+      <li class="quiet">The shelf is empty.</li>
+      {% endfor %}
+    </ul>
+
+    <form method="post" action="/quotes" class="stack narrow">
+      <div class="field tight">
+        <label for="quote-text">Quote</label>
+        <input id="quote-text" name="text" type="text" required maxlength="500"
+               placeholder="Something worth keeping">
+      </div>
+      <div class="field tight">
+        <label for="quote-source">From</label>
+        <input id="quote-source" name="source" type="text" maxlength="120"
+               placeholder="who said it (optional)">
+      </div>
+      <button type="submit" class="enter small">Keep it</button>
+    </form>
+  </main>
+</body>
+</html>

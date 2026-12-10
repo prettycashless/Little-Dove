@@ -1,5 +1,3 @@
-use std::time::Duration;
-
 pub struct SystemStatus {
     pub uptime: String,
     pub load_1m: f64,

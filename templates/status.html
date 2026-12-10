@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Status corner - Little-Dove</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell wide">
+    <header class="masthead row">
+      <div>
+        <h1 class="wordmark"><a href="/" class="plain">Little-Dove<span class="dot">.</span></a></h1>
+        <p class="tagline">status corner</p>
+      </div>
+      <a href="/" class="link">Back home</a>
+    </header>
+
+    <hr class="rule">
+
+    <dl class="stats narrow">
+      <div class="stat"><dt>Uptime</dt><dd>{{ uptime }}</dd></div>
+      <div class="stat"><dt>Load</dt><dd>{{ load_1m }} / {{ load_5m }} / {{ load_15m }}</dd></div>
+      {% if memory %}
+      <div class="stat"><dt>Memory</dt><dd>{{ memory }}</dd></div>
+      {% endif %}
+      {% if disk %}
+      <div class="stat"><dt>Disk</dt><dd>{{ disk }}</dd></div>
+      {% endif %}
+      <div class="stat"><dt>This process</dt><dd>{{ server_age }}</dd></div>
+    </dl>
+
+    <p class="awake">The dove is awake.</p>
+  </main>
+</body>
+</html>

@@ -12,11 +12,9 @@ pub struct StatusCorner {
     pub server_age: String,
 }
 
-pub struct Dashboard {
+pub struct Home {
     pub greeting: String,
     pub greeting_source: String,
-    pub quotes: Vec<Quote>,
-    pub status: StatusCorner,
 }
 
 /// Templates are compiled into the binary; only the stylesheet and icons
@@ -28,10 +26,15 @@ pub struct Templates {
 impl Templates {
     pub fn new() -> Self {
         let mut env = Environment::new();
-        env.add_template("login.html", include_str!("../templates/login.html"))
-            .expect("login template is valid");
-        env.add_template("dashboard.html", include_str!("../templates/dashboard.html"))
-            .expect("dashboard template is valid");
+        for (name, source) in [
+            ("login.html", include_str!("../templates/login.html")),
+            ("home.html", include_str!("../templates/home.html")),
+            ("quotes.html", include_str!("../templates/quotes.html")),
+            ("status.html", include_str!("../templates/status.html")),
+        ] {
+            env.add_template(name, source)
+                .unwrap_or_else(|err| panic!("template {name} is invalid: {err}"));
+        }
         Self { env }
     }
 
@@ -43,24 +46,38 @@ impl Templates {
             .expect("login template renders")
     }
 
-    pub fn render_dashboard(&self, dashboard: Dashboard) -> String {
+    pub fn render_home(&self, home: Home) -> String {
         self.env
-            .get_template("dashboard.html")
-            .expect("dashboard template exists")
+            .get_template("home.html")
+            .expect("home template exists")
             .render(context! {
-                greeting => dashboard.greeting,
-                greeting_source => dashboard.greeting_source,
-                quotes => dashboard.quotes,
-                status => context! {
-                    uptime => dashboard.status.uptime,
-                    load_1m => dashboard.status.load_1m,
-                    load_5m => dashboard.status.load_5m,
-                    load_15m => dashboard.status.load_15m,
-                    memory => dashboard.status.memory,
-                    disk => dashboard.status.disk,
-                    server_age => dashboard.status.server_age,
-                },
+                greeting => home.greeting,
+                greeting_source => home.greeting_source,
             })
-            .expect("dashboard template renders")
+            .expect("home template renders")
+    }
+
+    pub fn render_quotes(&self, quotes: Vec<Quote>) -> String {
+        self.env
+            .get_template("quotes.html")
+            .expect("quotes template exists")
+            .render(context! { quotes => quotes })
+            .expect("quotes template renders")
+    }
+
+    pub fn render_status(&self, status: StatusCorner) -> String {
+        self.env
+            .get_template("status.html")
+            .expect("status template exists")
+            .render(context! {
+                uptime => status.uptime,
+                load_1m => status.load_1m,
+                load_5m => status.load_5m,
+                load_15m => status.load_15m,
+                memory => status.memory,
+                disk => status.disk,
+                server_age => status.server_age,
+            })
+            .expect("status template renders")
     }
 }
