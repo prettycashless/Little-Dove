@@ -1,4 +1,7 @@
 /target
-.env
-data/
-server.log
+*.apk
+*.aab
+*.keystore
+*.jks
+local.properties
+.gradle/

@@ -1,0 +1,8 @@
+[package]
+name = "ld-core"
+description = "The brain of Little-Dove: address parsing, search, tabs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

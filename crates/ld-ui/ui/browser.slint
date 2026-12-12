@@ -1,0 +1,373 @@
+// The Little-Dove browser chrome.
+//
+// Design language: warm paper, ink text, hairlines instead of boxes, a
+// moss dot as the only accent. Incognito turns the lights down rather
+// than putting on a costume.
+
+export global Palette {
+    out property <color> paper: #f7f4ee;
+    out property <color> ink: #26241f;
+    out property <color> muted: #85806f;
+    out property <color> line: #ddd7c9;
+    out property <color> moss: #58603f;
+
+    out property <color> night-paper: #1f1d19;
+    out property <color> night-ink: #efe9dc;
+    out property <color> night-muted: #98917f;
+    out property <color> night-line: #3a362e;
+}
+
+export struct TabInfo {
+    title: string,
+    incognito: bool,
+}
+
+component Dot inherits Rectangle {
+    in property <color> tint: Palette.moss;
+    width: 7px;
+    height: 7px;
+    border-radius: 4px;
+    background: tint;
+}
+
+component Hairline inherits Rectangle {
+    in property <color> tint: Palette.line;
+    height: 1px;
+    background: tint;
+}
+
+// Three hairlines, drawn rather than typed - no font decides how this
+// menu button looks.
+component MenuMark inherits Rectangle {
+    in property <color> tint: Palette.ink;
+    width: 18px;
+    height: 14px;
+    background: transparent;
+
+    Rectangle { y: 0; height: 1px; width: parent.width; background: tint; }
+    Rectangle { y: 6px; height: 1px; width: parent.width; background: tint; }
+    Rectangle { y: 12px; height: 1px; width: parent.width; background: tint; }
+}
+
+component AddressLine inherits Rectangle {
+    in-out property <string> address;
+    in property <color> ink;
+    in property <color> muted;
+    in property <color> line;
+    in property <bool> loading;
+    in property <color> dot-color;
+    in-out property <bool> focused;
+
+    callback submitted(string);
+
+    height: 52px;
+    background: transparent;
+
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        spacing: 12px;
+        vertical-alignment: center;
+
+        Dot {
+            tint: dot-color;
+            opacity: root.loading ? 0.35 : 1;
+        }
+
+        TextInput {
+            text <=> root.address;
+            font-size: 15px;
+            color: root.ink;
+            single-line: true;
+            horizontal-alignment: left;
+            input-type: url;
+            edited(text) => {
+                root.address = text;
+            }
+            accepted(text) => {
+                root.submitted(text);
+            }
+        }
+    }
+
+    Hairline {
+        tint: root.focused ? root.ink : root.line;
+        y: root.height - 1px;
+    }
+}
+
+component TabStrip inherits Rectangle {
+    in property <[TabInfo]> tabs;
+    in property <int> active;
+    in property <color> ink;
+    in property <color> muted;
+    in property <color> line;
+
+    callback select(int);
+    callback new-tab();
+
+    height: 34px;
+    background: transparent;
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 6px;
+        spacing: 2px;
+        vertical-alignment: end;
+
+        for tab[idx] in root.tabs : Rectangle {
+            height: 100%;
+            min-width: 56px;
+            max-width: 132px;
+            background: transparent;
+
+            HorizontalLayout {
+                padding-left: 10px;
+                padding-right: 10px;
+                spacing: 6px;
+                vertical-alignment: center;
+
+                Dot {
+                    visible: idx == root.active;
+                    tint: Palette.moss;
+                }
+
+                Text {
+                    text: tab.title;
+                    color: idx == root.active ? root.ink : root.muted;
+                    font-size: 12px;
+                    overflow: elide;
+                    vertical-alignment: center;
+                }
+            }
+
+            TouchArea {
+                clicked => {
+                    root.select(idx);
+                }
+            }
+
+            Hairline {
+                visible: idx == root.active;
+                tint: Palette.moss;
+                y: root.height - 1px;
+            }
+        }
+
+        Rectangle {
+            width: 22px;
+            height: 22px;
+            background: transparent;
+
+            Text {
+                text: "+";
+                font-size: 16px;
+                color: root.muted;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+
+            TouchArea {
+                clicked => {
+                    root.new-tab();
+                }
+            }
+        }
+    }
+}
+
+component MenuRow inherits Rectangle {
+    in property <string> label;
+    in property <color> ink;
+    in property <color> line;
+    callback tapped();
+
+    height: 52px;
+    background: transparent;
+
+    Text {
+        text: root.label;
+        color: root.ink;
+        font-size: 15px;
+        horizontal-alignment: left;
+        vertical-alignment: center;
+    }
+
+    Hairline {
+        tint: root.line;
+        y: root.height - 1px;
+    }
+
+    TouchArea {
+        clicked => {
+            root.tapped();
+        }
+    }
+}
+
+export component BrowserWindow inherits Window {
+    in-out property <[TabInfo]> tabs;
+    in-out property <int> active;
+    in-out property <string> address;
+    in-out property <bool> incognito;
+    in-out property <bool> loading;
+    in-out property <bool> menu-open;
+    in property <string> placeholder;
+
+    callback navigate(string);
+    callback select-tab(int);
+    callback new-tab();
+    callback new-incognito-tab();
+    callback close-incognito();
+    callback reload();
+
+    property <color> paper: incognito ? Palette.night-paper : Palette.paper;
+    property <color> ink: incognito ? Palette.night-ink : Palette.ink;
+    property <color> muted: incognito ? Palette.night-muted : Palette.muted;
+    property <color> line: incognito ? Palette.night-line : Palette.line;
+
+    background: paper;
+
+    VerticalLayout {
+        spacing: 0;
+
+        Rectangle { height: 6px; }
+
+        AddressLine {
+            address <=> root.address;
+            ink: root.ink;
+            muted: root.muted;
+            line: root.line;
+            loading: root.loading;
+            dot-color: root.incognito ? root.muted : Palette.moss;
+            submitted(text) => {
+                root.navigate(text);
+            }
+        }
+
+        TabStrip {
+            tabs: root.tabs;
+            active: root.active;
+            ink: root.ink;
+            muted: root.muted;
+            line: root.line;
+            select(idx) => {
+                root.select-tab(idx);
+            }
+            new-tab() => {
+                root.new-tab();
+            }
+        }
+
+        Hairline { tint: root.line; }
+
+        // The page itself is the platform WebView underneath; this area
+        // is only a placeholder for the new-tab page.
+        Rectangle {
+            background: transparent;
+
+            VerticalLayout {
+                alignment: center;
+                spacing: 10px;
+
+                Text {
+                    text: "Little-Dove";
+                    font-family: "serif";
+                    font-size: 22px;
+                    color: root.ink;
+                    horizontal-alignment: center;
+                }
+
+                Text {
+                    text: root.placeholder;
+                    font-size: 13px;
+                    color: root.muted;
+                    horizontal-alignment: center;
+                }
+            }
+        }
+    }
+
+    if root.menu-open : Rectangle {
+        background: rgba(0, 0, 0, 0.25);
+
+        TouchArea {
+            clicked => {
+                root.menu-open = false;
+            }
+        }
+
+        // bottom sheet
+        Rectangle {
+            background: root.paper;
+            y: root.height - 300px;
+            height: 300px;
+
+            VerticalLayout {
+                padding: 16px;
+                spacing: 0;
+
+                MenuRow {
+                    label: "New tab";
+                    ink: root.ink;
+                    line: root.line;
+                    tapped() => {
+                        root.menu-open = false;
+                        root.new-tab();
+                    }
+                }
+
+                MenuRow {
+                    label: "New incognito tab";
+                    ink: root.ink;
+                    line: root.line;
+                    tapped() => {
+                        root.menu-open = false;
+                        root.new-incognito-tab();
+                    }
+                }
+
+                MenuRow {
+                    label: "Reload";
+                    ink: root.ink;
+                    line: root.line;
+                    tapped() => {
+                        root.menu-open = false;
+                        root.reload();
+                    }
+                }
+
+                MenuRow {
+                    label: "Close incognito tabs";
+                    ink: root.ink;
+                    line: root.line;
+                    tapped() => {
+                        root.menu-open = false;
+                        root.close-incognito();
+                    }
+                }
+            }
+        }
+    }
+
+    // the menu button, floating in the address row
+    Rectangle {
+        width: 44px;
+        height: 52px;
+        x: root.width - 44px;
+        y: 6px;
+        background: transparent;
+
+        MenuMark {
+            tint: root.ink;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+        }
+
+        TouchArea {
+            clicked => {
+                root.menu-open = !root.menu-open;
+            }
+        }
+    }
+}
