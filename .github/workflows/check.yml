@@ -1,0 +1,27 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: System libraries for the UI build
+        run: sudo apt-get update && sudo apt-get install -y libfontconfig1-dev pkg-config
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: Core tests
+        run: cargo test -p ld-core
+
+      - name: UI check
+        run: cargo check -p ld-ui --no-default-features
