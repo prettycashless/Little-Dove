@@ -78,8 +78,6 @@ Secrets used by `.github/workflows/android.yml`:
 | ------------------------- | ------------------------------ |
 | `ANDROID_KEYSTORE_BASE64`  | the keystore file, base64      |
 | `ANDROID_KEYSTORE_PASSWORD`| keystore password              |
-| `ANDROID_KEY_ALIAS`        | key alias (`little-dove`)      |
-| `ANDROID_KEY_PASSWORD`     | key password                   |
 
 To cut a beta: push a tag like `v0.1.0-beta.1`. The workflow builds the
 APK, signs it, zips the source and publishes the release.
