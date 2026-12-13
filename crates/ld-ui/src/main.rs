@@ -1,11 +1,9 @@
 use std::{cell::RefCell, rc::Rc};
 
 use ld_core::{resolve, Destination, Tabs};
-use slint::ComponentHandle;
+use slint::{ComponentHandle, VecModel};
 
 mod page_view;
-
-use page_view::PageView;
 
 slint::include_modules!();
 
